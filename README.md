@@ -34,6 +34,8 @@ A lender needs to know which loans carry the most risk so it can adjust approval
 |-|-|
 |![Risk](Power%20BI/Screenshots/04_risk.png)|![Details](Power%20BI/Screenshots/03_details.png)|
 
+A PDF export of all four pages: [Bank_Loan_Dashboard.pdf](Power%20BI/Bank_Loan_Dashboard.pdf)
+
 ## How I Worked: PostgreSQL, Excel and Power BI
 
 I used three tools to take the project from raw loan data to a validated, interactive dashboard.
@@ -64,7 +66,7 @@ I used three tools to take the project from raw loan data to a validated, intera
 Clean/      bank_loan_clean.csv, output of the PostgreSQL cleaning step
 SQL/        01_create_staging.sql ... 12_index_explain.sql (run in order)
 Excel/      Bank_Loan_Analysis.xlsx
-Power BI/   Bank_Loan_Dashboard.pbix and Screenshots/
+Power BI/   Bank_Loan_Dashboard.pbix, Bank_Loan_Dashboard.pdf and Screenshots/
 ```
 
 |SQL script|Purpose|
