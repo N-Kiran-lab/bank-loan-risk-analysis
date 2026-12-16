@@ -93,6 +93,8 @@ The data was used to examine lending activity and portfolio performance, identif
 
 The original CSV was imported into PostgreSQL for data preparation and analysis, with the cleaned data subsequently used in Excel and Power BI for KPI calculations, validation, and interactive reporting.
 
+The raw CSV appears to come from the Kaggle dataset "Comprehensive Loan Information for Credit Risk". I could not confirm its licence or original source.
+
 ## Contact
 
 N Kiran | www.linkedin.com/in/n-kiran-81b9ba2ab | kirankandaalam@gmail.com
