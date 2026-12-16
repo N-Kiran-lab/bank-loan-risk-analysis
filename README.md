@@ -44,9 +44,13 @@ I used three tools to take the project from raw loan data to a validated, intera
 
 ### Supporting screenshots
 
-|PostgreSQL: cleaned table output|Excel: KPI summary|
+**PostgreSQL: cleaned table output**
+
+![PostgreSQL cleaning output](Clean/Output%20of%20the%20PostgreSQL%20cleaning%20step.png)
+
+|Excel: KPI summary|Excel: validation check (all 71 checks pass)|
 |-|-|
-|![PostgreSQL cleaning output](Clean/Output%20of%20the%20PostgreSQL%20cleaning%20step.png)|![Excel summary](Excel/01_bank_summary_excel.png)|
+|![Excel summary](Excel/01_bank_summary_excel.png)|![Excel validation check](Excel/02_validation_check_excel.png)|
 
 ### Skills demonstrated
 
