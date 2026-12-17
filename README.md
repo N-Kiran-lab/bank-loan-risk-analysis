@@ -44,9 +44,13 @@ Three tools, one pipeline: raw CSV to a checked dashboard.
 
 ### Behind the scenes
 
-|PostgreSQL: cleaned table output|Excel: KPI summary|
+**PostgreSQL: cleaned table output**
+
+![PostgreSQL cleaning output](Clean/Output%20of%20the%20PostgreSQL%20cleaning%20step.png)
+
+|Excel: KPI summary|Excel: validation check (all 71 checks pass)|
 |-|-|
-|![PostgreSQL cleaning output](Clean/Output%20of%20the%20PostgreSQL%20cleaning%20step.png)|![Excel summary](Excel/01_bank_summary_excel.png)|
+|![Excel summary](Excel/01_bank_summary_excel.png)|![Excel validation check](Excel/02_validation_check_excel.png)|
 
 ## Skills I used
 
@@ -114,6 +118,10 @@ Yes. I tested it in a separate scratch database so the real one stayed safe:
 * **Older file:** loaded January to November only. The refresh printed `REFRESH OK` and the latest month moved to November by itself.
 * **New data arrives:** emptied the raw table, loaded the full file again and refreshed. The numbers were back to the published ones, with December as the latest month.
 * **Bad data:** a made-up loan status stopped the refresh with a `STOP:` message, and the clean table stayed exactly as it was.
+
+A successful refresh on the original data:
+
+![Refresh finished with REFRESH OK](Clean/Refresh.png)
 
 ### Good to know
 
