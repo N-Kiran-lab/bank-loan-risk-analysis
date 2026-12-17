@@ -48,9 +48,9 @@ Three tools, one pipeline: raw CSV to a checked dashboard.
 
 ![PostgreSQL cleaning output](Clean/Output%20of%20the%20PostgreSQL%20cleaning%20step.png)
 
-|Excel: KPI summary|Excel: validation check (all 71 checks pass)|
+|Excel: interactive dashboard (dropdown filters)|Excel: validation check (all 71 checks pass)|
 |-|-|
-|![Excel summary](Excel/01_bank_summary_excel.png)|![Excel validation check](Excel/02_validation_check_excel.png)|
+|![Excel dashboard](Excel/01_dashboard_excel.png)|![Excel validation check](Excel/02_validation_check_excel.png)|
 
 ## Skills I used
 
