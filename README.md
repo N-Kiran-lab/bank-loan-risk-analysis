@@ -1,30 +1,30 @@
 # Bank Loan Risk Analysis: PostgreSQL, Excel and Power BI
 
-**Where does lending risk hide? I analysed 38,576 bank loans end to end and found that 24% of the loans produce 41% of the defaults.**
+**Where does lending risk hide? I analysed 38,576 bank loans from start to finish. The surprise: 24% of the loans cause 41% of the defaults.**
 
 ![Power BI summary page](Power%20BI/Screenshots/01_summary.png)
 
-## Business problem
+## The problem
 
-A lender needs to know which loans carry the most risk so it can adjust approval and pricing decisions, and managers need one place to monitor portfolio size, performance and risk without asking an analyst for every new report.
+A lender wants to know which loans are the risky ones, so it can approve and price them better. Managers also want one place to check how the portfolio is doing, without asking an analyst every time.
 
-## Key findings
+## What I found
 
 |Finding|Result|
 |-|-|
 |Loans analysed|38,576 (issued 1 Jan to 12 Dec 2021)|
-|Total funded/received|$435.8M / $473.1M|
-|Overall bad-loan rate (charged off)|13.82% (5,333 loans)|
-|Risk rises with every grade|5.70% (grade A) to 31.31% (grade G)|
-|Risk is concentrated|Grades D to G are 24.13% of loans but 40.73% of bad loans|
-|Longer terms are riskier|22.34% (60 months) vs 10.71% (36 months)|
-|Riskiest purpose / lowest|Small business 25.62% / wedding 9.27%|
-|Highest-risk states (at least 200 loans)|Nevada 20.95%, Florida 17.27%, Missouri 15.76%|
-|Cost of bad loans|Funded $65.5M, returned $37.3M: a $28.2M shortfall|
+|Funded / received|$435.8M / $473.1M|
+|Bad-loan rate (charged off)|13.82% (5,333 loans)|
+|Risk climbs with every grade|5.70% (grade A) to 31.31% (grade G)|
+|A small group does the damage|Grades D to G are 24.13% of loans but 40.73% of bad loans|
+|Longer loans are riskier|22.34% (60 months) vs 10.71% (36 months)|
+|Riskiest / safest purpose|Small business 25.62% / wedding 9.27%|
+|Riskiest states (200+ loans)|Nevada 20.95%, Florida 17.27%, Missouri 15.76%|
+|What bad loans cost|Funded $65.5M, got back $37.3M: a $28.2M gap|
 
-**Recommendation:** tighten approval and pricing for grades D to G and for 60-month loans, and review small business lending first.
+**What I'd do:** be stricter on grades D to G and on 60-month loans, and look at small business lending first.
 
-## Dashboard
+## The dashboard
 
 |Summary|Overview|
 |-|-|
@@ -34,27 +34,21 @@ A lender needs to know which loans carry the most risk so it can adjust approval
 |-|-|
 |![Risk](Power%20BI/Screenshots/04_risk.png)|![Details](Power%20BI/Screenshots/03_details.png)|
 
-A PDF export of all four pages: [Bank_Loan_Dashboard.pdf](Power%20BI/Bank_Loan_Dashboard.pdf)
+## How I built it
 
-## How I Worked: PostgreSQL, Excel and Power BI
+Three tools, one pipeline: raw CSV to a checked dashboard.
 
-I used three tools to take the project from raw loan data to a validated, interactive dashboard.
+1. **PostgreSQL:** loaded the raw CSV into a staging table, checked it, and moved it into a clean, typed table without losing a single record. Then wrote the SQL for KPIs and risk, and checked record counts, unique loan IDs, missing values and loan statuses against the original data.
+2. **Excel:** built a workbook with a KPI summary, PivotTable analysis and five charts, using COUNTIFS, SUMIFS and VLOOKUP. A 71-point validation sheet compares Excel to PostgreSQL. All 71 matched.
+3. **Power BI:** connected to PostgreSQL and built a four-page interactive dashboard, with date and grade tables, DAX measures and a separate Risk Analysis page. Key figures were checked against the SQL results.
 
-1. **PostgreSQL:** Started by importing the raw CSV into a staging table, checking the data, and moving it into a properly structured table without losing any records. Wrote SQL queries to analyse loan performance, calculate KPIs, and examine loan risk. Also checked record counts, unique loan IDs, missing values, and loan statuses against the original dataset.
-2. **Excel:** Used the cleaned data to build a workbook with a KPI summary, PivotTable analysis, and five charts. Added formulas using COUNTIFS, SUMIFS, and VLOOKUP to calculate metrics and classify loan risk. I also created a 71-point validation sheet to compare the Excel figures with PostgreSQL results. All 71 checks matched.
-3. **Power BI:** Connected the PostgreSQL data and built a four-page interactive dashboard. Added date and grade tables to the data model, created DAX measures, and developed a separate Risk Analysis page. I also worked on the dashboard layout and colour scheme, and checked the key figures against my SQL results.
+### Behind the scenes
 
-### Supporting screenshots
-
-**PostgreSQL: cleaned table output**
-
-![PostgreSQL cleaning output](Clean/Output%20of%20the%20PostgreSQL%20cleaning%20step.png)
-
-|Excel: KPI summary|Excel: validation check (all 71 checks pass)|
+|PostgreSQL: cleaned table output|Excel: KPI summary|
 |-|-|
-|![Excel summary](Excel/01_bank_summary_excel.png)|![Excel validation check](Excel/02_validation_check_excel.png)|
+|![PostgreSQL cleaning output](Clean/Output%20of%20the%20PostgreSQL%20cleaning%20step.png)|![Excel summary](Excel/01_bank_summary_excel.png)|
 
-### Skills demonstrated
+## Skills I used
 
 * **PostgreSQL:** table design, CSV import, validation and cleaning, joins, GROUP BY / HAVING, CASE, CTEs, window functions (RANK, LAG, running totals), date and string functions, indexes and EXPLAIN ANALYZE.
 * **Excel:** IF, SUMIFS, COUNTIFS, AVERAGEIFS, VLOOKUP, pivot tables, charts, conditional formatting, validation checks.
@@ -64,36 +58,69 @@ I used three tools to take the project from raw loan data to a validated, intera
 
 ```
 Clean/      bank_loan_clean.csv, output of the PostgreSQL cleaning step
-SQL/        01_create_staging.sql ... 12_index_explain.sql (run in order)
+Data/       Bank_loan_Dataset.csv, the original raw file (the starting point)
+SQL/        Bank_Loan_Analysis_Full.sql (the whole analysis, run top to bottom)
+            14_refresh_all.sql (reload new data, with built-in checks)
 Excel/      Bank_Loan_Analysis.xlsx
-Power BI/   Bank_Loan_Dashboard.pbix, Bank_Loan_Dashboard.pdf and Screenshots/
+Power BI/   Bank_Loan_Dashboard.pbix and Screenshots/
 ```
 
-|SQL script|Purpose|
+|Where|What it does|
 |-|-|
-|01 to 03|Staging table, raw validation, typed clean table|
-|04|Data-quality checks|
-|05 to 06|KPIs, good vs bad loans|
-|07 to 08|Risk by grade, term and purpose|
-|09 to 10|Monthly trend, state risk ranking|
-|11 to 12|Risk-tier join, index and EXPLAIN ANALYZE test|
+|`Bank_Loan_Analysis_Full.sql`, sections 1 to 3|Staging table, raw validation, typed clean table|
+|Section 4|Data-quality checks|
+|Section 5|Risk-tier lookup (`dim_grade`)|
+|Section 6|The 8 reporting views: KPIs, good vs bad, grade, tier, term, purpose, state, monthly trend|
+|Sections 7 to 8|Monthly trend (month-on-month, running total), top 10 riskiest states|
+|Section 9|Index and EXPLAIN ANALYZE test|
+|`14_refresh_all.sql`|Reloads the clean table from new raw data and stops if a check fails (see below)|
 
-## Data
+## The data
 
-The project uses a bank loan dataset containing **38,576 loan records across 24 columns**, covering loans issued between **1 January and 12 December 2021**.
+**38,576 loan records, 24 columns**, for loans issued between **1 January and 12 December 2021**. It covers applications, borrower profiles, loan details, repayment and credit risk:
 
-The dataset provides information on loan applications, borrower profiles, loan characteristics, repayment performance, and credit risk. It includes key attributes such as:
+* **Loan details:** loan amount, term, purpose, issue date, loan status.
+* **Borrower profile:** employment length, home ownership, annual income, location.
+* **Credit indicators:** interest rate, debt-to-income (DTI) ratio, total accounts, last credit pull date.
+* **Loan performance:** funded amounts, amounts received, repayment status.
 
-* **Loan details:** Loan amount, term, purpose, issue date, and loan status.
-* **Borrower profile:** Employment length, home ownership, annual income, and geographical location.
-* **Credit indicators:** Interest rate, debt-to-income (DTI) ratio, total accounts, and last credit pull date.
-* **Loan performance:** Funded amounts, amounts received, and repayment status.
+I used it to look at lending activity and portfolio performance, find patterns across borrower and loan groups, and compare good and bad loans. The original CSV went into PostgreSQL for preparation and analysis. The cleaned data then fed Excel and Power BI for KPIs, validation and interactive reporting.
 
-The data was used to examine lending activity and portfolio performance, identify patterns across borrower and loan segments, and assess the distribution of good and bad loans.
+## Refresh the report in 5 steps
 
-The original CSV was imported into PostgreSQL for data preparation and analysis, with the cleaned data subsequently used in Excel and Power BI for KPI calculations, validation, and interactive reporting.
+New loan data arrives? You don't have to start over. Reload, check, read.
+
+> **Repeatable, not scheduled.** You press the button yourself. Nothing runs on its own, and you refresh Power BI yourself too.
+
+1. **Empty and reload.** Run `TRUNCATE raw_bank_loan;` then import the new CSV.
+2. **Tell it what to expect.** In `14_refresh_all.sql`, type in the new file's row count and totals at the top.
+3. **Run it.** Press F5. If you see `REFRESH OK`, the numbers added up. If you see `STOP:`, something was off and your old data is safe.
+4. **Read the report.** Run `SELECT * FROM vw_rpt_kpi_summary;` and the other 7 views.
+5. **Refresh Power BI** in Power BI Desktop.
+
+### What the script is checking
+
+It rebuilds the clean table and then asks: do the rows match, are any loan IDs repeated, do the totals match, is there a new loan status, is a grade missing? One "no" and everything is put back as it was.
+
+### The 8 report views
+
+`vw_rpt_kpi_summary` (total, latest month, previous month), `vw_rpt_good_vs_bad`, `vw_rpt_risk_by_grade`, `vw_rpt_risk_by_tier`, `vw_rpt_risk_by_term`, `vw_rpt_risk_by_purpose`, `vw_rpt_risk_by_state` (states with 200+ loans), `vw_rpt_monthly_trend`.
+
+### Does it work?
+
+Yes. I tested it in a separate scratch database so the real one stayed safe:
+
+* **Built from scratch** from the raw CSV: the key figures matched (38,576 loans, 13.82% bad, grade A 5.70%, grade G 31.31%).
+* **Older file:** loaded January to November only. The refresh printed `REFRESH OK` and the latest month moved to November by itself.
+* **New data arrives:** emptied the raw table, loaded the full file again and refreshed. The numbers were back to the published ones, with December as the latest month.
+* **Bad data:** a made-up loan status stopped the refresh with a `STOP:` message, and the clean table stayed exactly as it was.
+
+### Good to know
+
+* Bad loan = Charged Off. Current loans count as good.
+* The 1,404 loans in states with under 200 loans are left out of the state view.
+* In 9 of 12 months the last issue date is the 11th or 12th, so read month-on-month changes with that in mind.
 
 ## Contact
 
 N Kiran | www.linkedin.com/in/n-kiran-81b9ba2ab | kirankandaalam@gmail.com
-
