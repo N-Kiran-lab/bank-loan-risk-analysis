@@ -118,6 +118,7 @@ Yes. I tested it in a separate scratch database so the real one stayed safe:
 * **Older file:** loaded January to November only. The refresh printed `REFRESH OK` and the latest month moved to November by itself.
 * **New data arrives:** emptied the raw table, loaded the full file again and refreshed. The numbers were back to the published ones, with December as the latest month.
 * **Bad data:** a made-up loan status stopped the refresh with a `STOP:` message, and the clean table stayed exactly as it was.
+* **Power BI:** refreshed the dashboard after the database refresh, with no errors. The Summary page matched the published numbers (38,576 loans, $435.8M funded, $473.1M received, 13.82% bad).
 
 A successful refresh on the original data:
 
